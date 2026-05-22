@@ -1,20 +1,26 @@
 <?php
 
+use App\Http\Controllers\BannerController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index']);
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
+Route::get('/home', [HomeController::class, 'home'])->name('home');
 
 Route::get('logout', [App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
 
 Route::group(['middleware' => ['auth', 'role:admin|superadmin']], function () {
-    Route::get('/admin/dashboard', [App\Http\Controllers\HomeController::class, 'adminDashboard'])->name('adminDashboard');
-    Route::get('/superadmin/dashboard', [App\Http\Controllers\HomeController::class, 'superadminDashboard'])->name('superadminDashboard');
 
+    Route::get('/admin/dashboard', [HomeController::class, 'adminDashboard'])->name('adminDashboard');
+
+    Route::get('/superadmin/dashboard', [HomeController::class, 'superadminDashboard'])->name('superadminDashboard');
+
+    Route::resource('banner', BannerController::class);
+    Route::resource('category', CategoryController::class);
+    Route::resource('product', ProductController::class);
 });

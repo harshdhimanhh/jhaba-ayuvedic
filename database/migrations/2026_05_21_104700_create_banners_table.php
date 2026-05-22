@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('banners', function (Blueprint $table) {
             $table->id();
             $table->string('title')->nullable();
-            $table->string('description')->nullable();
+            $table->text('description')->nullable();
             $table->string('image')->nullable();
-            $table->string('link')->nullable();
+            $table->text('link')->nullable();
             $table->boolean('is_active')->default(true);
             $table->integer('priority')->nullable();
             $table->timestamps();
