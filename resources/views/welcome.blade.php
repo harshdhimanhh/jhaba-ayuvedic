@@ -506,7 +506,7 @@
                 </div>
             </div>
             <div class="row">
-                @foreach ($products as $product)
+                {{-- @foreach ($products as $product)
                     <div class="col-lg-4 col-md-6 col-sm-6">
                         <div class="ayur-tpro-box">
                             <div class="ayur-tpro-img">
@@ -558,18 +558,113 @@
                             </div>
                         </div>
                     </div>
+                @endforeach --}}
+                @foreach ($products as $product)
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+
+                        <div class="ayur-tpro-box">
+
+                            <div class="ayur-tpro-img">
+
+                                <a href="{{ route('shop.detail', $product->slug) }}">
+
+                                    <img src="{{ asset($product->image) }}" alt="img">
+
+                                </a>
+
+                                <div class="ayur-tpro-sale">
+
+                                    <p>{{ $product->badge ?? 'Sale' }}</p>
+
+                                    <div class="ayur-tpro-like">
+
+                                        <a href="javascript:void(0)" class="ayur-tpor-click">
+
+                                            <img src="{{ asset('frontend/assets/images/like.svg') }}" class="unlike" />
+
+                                            <img src="{{ asset('frontend/assets/images/like-fill.svg') }}"
+                                                class="like" />
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="ayur-tpro-text">
+
+                                <h3>
+
+                                    <a href="{{ route('shop.detail', $product->slug) }}">
+
+                                        {{ $product->name }}
+
+                                    </a>
+
+                                </h3>
+
+                                <div class="ayur-tpro-price">
+
+                                    <p>
+
+                                        <del>₹{{ $product->price }}</del>
+
+                                        ₹{{ $product->sale_price }}
+
+                                    </p>
+
+                                    <div class="ayur-tpro-star">
+
+                                        <img src="{{ asset('frontend/assets/images/star-icon.png') }}" alt="star">
+
+                                        <p>{{ $product->rating }}</p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ayur-tpro-btn">
+
+                                    <a href="{{ route('shop.detail', $product->slug) }}" class="ayur-btn">
+
+                                        <span>
+
+                                            <svg width="20" height="19" viewBox="0 0 20 19" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+
+                                                <path
+                                                    d="M0.826087 2.39643e-08C0.606995 2.39643e-08 0.396877 0.0870339 0.241955 0.241955C0.0870339 0.396877 0 0.606995 0 0.826087C0 1.04518 0.0870339 1.2553 0.241955 1.41022C0.396877 1.56514 0.606995 1.65217 0.826087 1.65217H2.29652C2.4166 1.65238 2.53358 1.69029 2.63096 1.76054C2.72834 1.8308 2.8012 1.92986 2.83926 2.04374L5.56287 10.2162"
+                                                    fill="white" />
+
+                                            </svg>
+
+                                        </span>
+
+                                        Add to Cart
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
                 @endforeach
 
                 <div class="col-lg-12 col-md-12 col-sm-12">
                     <div class="ayur-tpro-viewbtn">
-                        <a href="shop.html" class="ayur-btn">View More</a>
+                        <a href="{{ route('shop') }}" class="ayur-btn">View More</a>
                     </div>
                 </div>
             </div>
         </div>
         <div class="ayur-bgshape ayur-tpro-bgshape">
-            <img src="assets/images/bg-shape1.png" alt="img" />
-            <img src="assets/images/bg-leaf1.png" alt="img" />
+            <img src="{{ asset('frontend/assets/images/bg-shape1.png') }} alt="img"" />
+            <img src="{{ asset('frontend/assets/images/bg-leaf1.png') }} alt="img"" />
         </div>
     </div>
 
@@ -745,77 +840,147 @@
 
     </div>
     <!------------- Achievment Section end ----------->
-     <!------------- Why Section start ----------->
-<!------------- Why Section start ----------->
-<div class="ayur-bgcover ayur-why-sec">
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-lg-12 col-md-12 col-sm-12">
-
-                <div class="ayur-heading-wrap ayur-why-head">
-
-                    <h5>{{ $whychoose->small_title }}</h5>
-
-                    <h3>{{ $whychoose->title }}</h3>
-
+    <!------------- Trending Product Section start ----------->
+    <div class="ayur-bgcover ayur-trenproduct-sec">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="ayur-heading-wrap">
+                        <h5>Product</h5>
+                        <h3>Trending Product</h3>
+                    </div>
                 </div>
-
             </div>
 
-        </div>
+            <div class="row">
 
-        <div class="row align-items-center">
+                {{-- @foreach ($trendingProducts as $product)
+                    <div class="col-lg-3 col-md-6 col-sm-6">
 
-            <div class="col-lg-6 col-md-12 col-sm-12">
+                        <div class="ayur-tpro-box ayur-trepro-box">
 
-                <div class="ayur-why-secbox">
+                            <div class="ayur-tpro-img">
 
-                    @foreach($whychoose->features as $feature)
+                                <img src="{{ asset($product->image) }}" alt="img">
 
-                        <div class="ayur-why-box">
+                                <div
+                                    class="ayur-tpro-sale 
+                                @if ($product->badge == '30% Off') ayur-tpro-sale-off
+                                @elseif($product->badge == '')
+                                    ayur-tpro-sale-star @endif">
 
-                            <div class="ayur-why-boxicon">
+                                    @if ($product->badge)
+                                        <p>{{ $product->badge }}</p>
+                                    @endif
 
-                                <img src="{{ asset($feature->icon) }}"
-                                     alt="icon" />
+                                    <div class="ayur-tpro-like">
+
+                                        <a href="javascript:void(0)" class="ayur-tpor-click">
+
+                                            <img src="{{ asset('frontend/assets/images/like.svg') }}" class="unlike" />
+
+                                            <img src="{{ asset('frontend/assets/images/like-fill.svg') }}"
+                                                class="like" />
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
 
                             </div>
 
-                            <div class="ayur-why-boxtext">
+                            <div class="ayur-tpro-text">
 
-                                <h4>{{ $feature->title }}</h4>
+                                <h3>
+                                    <a href="#">
+                                        {{ $product->name }}
+                                    </a>
+                                </h3>
 
-                                <p>{{ $feature->description }}</p>
+                                <div class="ayur-tpro-price">
+
+                                    <p>
+                                        <del>₹{{ $product->price }}</del>
+                                        ₹{{ $product->sale_price }}
+                                    </p>
+
+                                    <div class="ayur-tpro-star">
+
+                                        <img src="{{ asset('frontend/assets/images/star-icon.png') }}" alt="star">
+
+                                        <p>{{ $product->rating }}/5</p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="ayur-tpro-btn">
+
+                                    <a href="cart.html" class="ayur-btn">
+
+                                        <span>
+
+                                            <svg width="20" height="19" viewBox="0 0 20 19" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+
+                                                <path
+                                                    d="M0.826087 2.39643e-08C0.606995 2.39643e-08 0.396877 0.0870339 0.241955 0.241955C0.0870339 0.396877 0 0.606995 0 0.826087C0 1.04518 0.0870339 1.2553 0.241955 1.41022C0.396877 1.56514 0.606995 1.65217 0.826087 1.65217H2.29652C2.4166 1.65238 2.53358 1.69029 2.63096 1.76054C2.72834 1.8308 2.8012 1.92986 2.83926 2.04374L5.56287 10.2162C5.6843 10.5797 5.69917 10.9696 5.60665 11.3413L5.38278 12.2393C5.05317 13.5561 6.07835 14.8696 7.43478 14.8696H17.3478C17.5669 14.8696 17.777 14.7825 17.932 14.6276C18.0869 14.4727 18.1739 14.2626 18.1739 14.0435C18.1739 13.8244 18.0869 13.6143 17.932 13.4593C17.777 13.3044 17.5669 13.2174 17.3478 13.2174H7.43478C7.11261 13.2174 6.90609 12.953 6.98457 12.6416L7.15391 11.9659C7.18244 11.8516 7.24833 11.7501 7.34112 11.6775C7.43391 11.6049 7.54828 11.5654 7.66609 11.5652H16.5217C16.6953 11.5654 16.8646 11.511 17.0055 11.4095C17.1463 11.3081 17.2517 11.1649 17.3065 11.0002L19.508 4.39148"
+                                                    fill="white" />
+
+                                            </svg>
+
+                                        </span>
+
+                                        Add to Cart
+
+                                    </a>
+
+                                </div>
 
                             </div>
 
                         </div>
 
-                    @endforeach
+                    </div>
+                @endforeach --}}
+                @foreach ($trendingProducts as $product)
 
-                </div>
+    <div class="col-lg-3 col-md-6 col-sm-6">
 
-            </div>
+        <div class="ayur-tpro-box ayur-trepro-box">
 
-            <div class="col-lg-6 col-md-12 col-sm-12">
+            <div class="ayur-tpro-img">
 
-                <div class="ayur-why-textheading">
+                <a href="{{ route('shop.detail', $product->slug) }}">
 
-                    <h3>{{ $whychoose->main_heading }}</h3>
+                    <img src="{{ asset($product->image) }}" alt="img">
 
-                    <p>{{ $whychoose->description }}</p>
+                </a>
 
-                    <p>{{ $whychoose->bottom_description }}</p>
+                <div
+                    class="ayur-tpro-sale 
+                    @if ($product->badge == '30% Off')
+                        ayur-tpro-sale-off
+                    @elseif($product->badge == '')
+                        ayur-tpro-sale-star
+                    @endif">
 
-                    <div class="ayur-why-btn">
+                    @if ($product->badge)
 
-                        <a href="{{ $whychoose->button_link }}"
-                           class="ayur-btn">
+                        <p>{{ $product->badge }}</p>
 
-                            {{ $whychoose->button_text }}
+                    @endif
+
+                    <div class="ayur-tpro-like">
+
+                        <a href="javascript:void(0)" class="ayur-tpor-click">
+
+                            <img src="{{ asset('frontend/assets/images/like.svg') }}"
+                                 class="unlike" />
+
+                            <img src="{{ asset('frontend/assets/images/like-fill.svg') }}"
+                                 class="like" />
 
                         </a>
 
@@ -825,39 +990,63 @@
 
             </div>
 
-            <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="ayur-tpro-text">
 
-                <div class="ayur-video-section">
+                <h3>
 
-                    <div class="ayur-video-img">
+                    <a href="{{ route('shop.detail', $product->slug) }}">
 
-                        <img src="{{ asset($whychoose->video_image) }}"
-                             alt="img">
+                        {{ $product->name }}
 
-                        <a href="javascript:void(0)"
-                           class="ayur-video-playicon"
-                           id="popup">
+                    </a>
 
-                            <img src="{{ asset('frontend/assets/images/play-icon.svg') }}"
-                                 alt="icon">
+                </h3>
 
-                        </a>
+                <div class="ayur-tpro-price">
 
-                        <div id="videoPopup1" class="ayur-popup">
+                    <p>
 
-                            <div class="ayur-popup-content">
+                        <del>₹{{ $product->price }}</del>
 
-                                <span class="close" id="close">×</span>
+                        ₹{{ $product->sale_price }}
 
-                                <iframe src="{{ $whychoose->video_link }}"
-                                        frameborder="0"
-                                        allowfullscreen=""></iframe>
+                    </p>
 
-                            </div>
+                    <div class="ayur-tpro-star">
 
-                        </div>
+                        <img src="{{ asset('frontend/assets/images/star-icon.png') }}"
+                             alt="star">
+
+                        <p>{{ $product->rating }}/5</p>
 
                     </div>
+
+                </div>
+
+                <div class="ayur-tpro-btn">
+
+                    <a href="{{ route('shop.detail', $product->slug) }}"
+                       class="ayur-btn">
+
+                        <span>
+
+                            <svg width="20"
+                                 height="19"
+                                 viewBox="0 0 20 19"
+                                 fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+
+                                <path
+                                    d="M0.826087 2.39643e-08C0.606995 2.39643e-08 0.396877 0.0870339 0.241955 0.241955C0.0870339 0.396877 0 0.606995 0 0.826087C0 1.04518 0.0870339 1.2553 0.241955 1.41022C0.396877 1.56514 0.606995 1.65217 0.826087 1.65217H2.29652C2.4166 1.65238 2.53358 1.69029 2.63096 1.76054C2.72834 1.8308 2.8012 1.92986 2.83926 2.04374L5.56287 10.2162"
+                                    fill="white" />
+
+                            </svg>
+
+                        </span>
+
+                        Add to Cart
+
+                    </a>
 
                 </div>
 
@@ -867,6 +1056,293 @@
 
     </div>
 
-</div>
+@endforeach
+
+            </div>
+        </div>
+
+        <div class="ayur-bgshape ayur-trenpro-bgshape">
+
+            <img src="{{ asset('frontend/assets/images/bg-shape3.png') }}" alt="img" />
+
+            <img src="{{ asset('frontend/assets/images/bg-leaf3.png') }}" alt="img" />
+
+        </div>
+    </div>
+    <!------------- Trending Product Section end ----------->
+    <!------------- Why Section start ----------->
+    <!------------- Why Section start ----------->
+    <div class="ayur-bgcover ayur-why-sec">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-lg-12 col-md-12 col-sm-12">
+
+                    <div class="ayur-heading-wrap ayur-why-head">
+
+                        <h5>{{ $whychoose->small_title }}</h5>
+
+                        <h3>{{ $whychoose->title }}</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 col-md-12 col-sm-12">
+
+                    <div class="ayur-why-secbox">
+
+                        @foreach ($whychoose->features as $feature)
+                            <div class="ayur-why-box">
+
+                                <div class="ayur-why-boxicon">
+
+                                    <img src="{{ asset($feature->icon) }}" alt="icon" />
+
+                                </div>
+
+                                <div class="ayur-why-boxtext">
+
+                                    <h4>{{ $feature->title }}</h4>
+
+                                    <p>{{ $feature->description }}</p>
+
+                                </div>
+
+                            </div>
+                        @endforeach
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6 col-md-12 col-sm-12">
+
+                    <div class="ayur-why-textheading">
+
+                        <h3>{{ $whychoose->main_heading }}</h3>
+
+                        <p>{{ $whychoose->description }}</p>
+
+                        <p>{{ $whychoose->bottom_description }}</p>
+
+                        <div class="ayur-why-btn">
+
+                            <a href="{{ $whychoose->button_link }}" class="ayur-btn">
+
+                                {{ $whychoose->button_text }}
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-12 col-md-12 col-sm-12">
+
+                    <div class="ayur-video-section">
+
+                        <div class="ayur-video-img">
+
+                            <img src="{{ asset($whychoose->video_image) }}" alt="img">
+
+                            <a href="javascript:void(0)" class="ayur-video-playicon" id="popup">
+
+                                <img src="{{ asset('frontend/assets/images/play-icon.svg') }}" alt="icon">
+
+                            </a>
+
+                            <div id="videoPopup1" class="ayur-popup">
+
+                                <div class="ayur-popup-content">
+
+                                    <span class="close" id="close">×</span>
+
+                                    <iframe src="{{ $whychoose->video_link }}" frameborder="0"
+                                        allowfullscreen=""></iframe>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="ayur-bgshape ayur-why-bgshape">
+            <img src="{{ asset('frontend/assets/images/bg-shape4.png') }}" alt="img" />
+            <img src="{{ asset('frontend/assets/images/bg-leaf4.png') }}" alt="img" />
+        </div>
+    </div>
     <!------------- Why Section end ----------->
+    <!------------- Testimonial Section start ----------->
+    <div class="ayur-bgcover ayur-testimonial-sec">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="ayur-heading-wrap ayur-test-head">
+                        <h5>Our Testimonial</h5>
+                        <h3>What Our Client’s Say</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="ayur-testimonial-section">
+                <div class="swiper ayur-testimonial-slider">
+                    <div class="swiper-wrapper">
+                        @foreach ($testimonials as $testimonial)
+                            <div class="swiper-slide">
+
+                                <div class="ayur-test-box">
+
+                                    <div class="ayur-test-text">
+
+                                        <p>{{ $testimonial->message }}</p>
+
+                                    </div>
+
+                                    <div class="ayur-test-namesec">
+
+                                        <div class="ayur-testname">
+
+                                            <img src="{{ asset($testimonial->image) }}" alt="image">
+
+                                            <h3>{{ $testimonial->name }}</h3>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="swiper-button-prev">
+                    <svg width="34" height="16" viewBox="0 0 34 16" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M0.765606 7.08664L0.766766 7.08542L7.50896 0.375738C8.01406 -0.126907 8.83103 -0.125037 9.33381 0.380125C9.83652 0.885222 9.83458 1.70219 9.32948 2.2049L4.80277 6.70968H32.1291C32.8418 6.70968 33.4194 7.28735 33.4194 8C33.4194 8.71265 32.8418 9.29032 32.1291 9.29032H4.80283L9.32942 13.7951C9.83451 14.2978 9.83645 15.1148 9.33374 15.6199C8.83097 16.1251 8.01393 16.1268 7.5089 15.6243L0.766701 8.91458L0.765541 8.91336C0.260185 8.40897 0.261799 7.58935 0.765606 7.08664Z"
+                            fill="#797979" />
+                    </svg>
+                </div>
+                <div class="swiper-button-next">
+                    <svg width="34" height="16" viewBox="0 0 34 16" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M32.6538 7.08664L32.6527 7.08542L25.9105 0.375738C25.4054 -0.126907 24.5884 -0.125037 24.0856 0.380125C23.5829 0.885222 23.5849 1.70219 24.09 2.2049L28.6167 6.70968H1.29032C0.577678 6.70968 0 7.28735 0 8C0 8.71265 0.577678 9.29032 1.29032 9.29032H28.6166L24.09 13.7951C23.5849 14.2978 23.583 15.1148 24.0857 15.6199C24.5885 16.1251 25.4055 16.1268 25.9105 15.6243L32.6527 8.91458L32.6539 8.91336C33.1592 8.40897 33.1576 7.58935 32.6538 7.08664Z"
+                            fill="#CD8973" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!------------- Testimonial Section end ----------->
+    <!------------- Blog Section start ----------->
+    <div class="ayur-bgcover ayur-blog-sec">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="ayur-heading-wrap">
+                        <h5>Blog</h5>
+                        <h3>Our Latest News</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                @foreach ($blogs->take(2) as $blog)
+                    <div class="col-lg-4 col-md-6 col-sm-6">
+
+                        <div class="ayur-blog-box">
+
+                            <div class="ayur-blog-img">
+
+                                <img src="{{ asset($blog->image) }}" alt="image">
+
+                            </div>
+
+                            <div class="ayur-blog-text">
+
+                                <div class="ayur-blog-date">
+
+                                    <h4>{{ $blog->category }}</h4>
+
+                                    <p>{{ date('F d,Y', strtotime($blog->blog_date)) }}</p>
+
+                                </div>
+
+                                <h3>
+
+                                    <a href="#">
+
+                                        {{ $blog->title }}
+
+                                    </a>
+
+                                </h3>
+
+                                <p>{{ $blog->short_description }}</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                @endforeach
+                <div class="col-lg-4 col-md-12 col-sm-12">
+
+                    @foreach ($blogs->skip(2) as $blog)
+                        <div class="ayur-blog-box ayur-blog-inline">
+
+                            <div class="ayur-blog-img">
+
+                                <img src="{{ asset($blog->image) }}" alt="image">
+
+                            </div>
+
+                            <div class="ayur-blog-text">
+
+                                <div class="ayur-blog-date">
+
+                                    <h4>{{ $blog->category }}</h4>
+
+                                </div>
+
+                                <h3>
+
+                                    <a href="#">
+
+                                        {{ $blog->title }}
+
+                                    </a>
+
+                                </h3>
+
+                            </div>
+
+                        </div>
+                    @endforeach
+
+                </div>
+            </div>
+        </div>
+        <div class="ayur-bgshape ayur-blog-bgshape">
+            <img src="assets/images/bg-shape6.png" alt="img" />
+            <img src="assets/images/bg-leaf6.png" alt="img" />
+        </div>
+    </div>
+    <!------------- Blog Section end ----------->
 @endsection

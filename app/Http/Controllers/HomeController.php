@@ -8,6 +8,8 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\Achievement;
+use App\Models\Testimonial;
+use App\Models\WhyChoose;
 
 class HomeController extends Controller
 {
@@ -16,7 +18,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth')->except('index');
+        // $this->middleware('auth')->except('index');
     }
 
     /**
@@ -37,12 +39,96 @@ class HomeController extends Controller
         $achievements = Achievement::where('is_active', 1)
             ->orderBy('priority', 'asc')
             ->get();
-        $about = About::where('is_active',1)->first();
-         $whychoose = \App\Models\WhyChoose::with('features')
-                    ->where('is_active',1)
-                    ->first();
-        return view('welcome', compact('banners', 'categories', 'products','achievements','about','whychoose'));
+        $about = About::where('is_active', 1)->first();
+        $whychoose = \App\Models\WhyChoose::with('features')
+            ->where('is_active', 1)
+            ->first();
+        $testimonials = \App\Models\Testimonial::where('is_active', 1)
+            ->orderBy('priority', 'asc')
+            ->get();
+        $blogs = \App\Models\Blog::where('is_active', 1)
+            ->orderBy('priority', 'asc')
+            ->take(5)
+            ->get();
+        $trendingProducts = Product::where('is_active', 1)
+            ->latest()
+            ->take(4)
+            ->get();
+        return view('welcome', compact('banners', 'categories', 'products', 'achievements', 'about', 'whychoose', 'testimonials', 'blogs', 'trendingProducts'));
     }
+
+public function shop()
+{
+    $products = Product::with('category')
+        ->where('is_active', 1)
+        ->orderBy('priority', 'asc')
+        ->paginate(6);
+
+    $categories = Category::where('is_active', 1)
+        ->orderBy('priority', 'asc')
+        ->get();
+
+    $featuredProducts = Product::where('is_active', 1)
+        ->latest()
+        ->take(4)
+        ->get();
+
+    $trendingProducts = Product::where('is_active', 1)
+        ->latest()
+        ->take(4)
+        ->get();
+
+    return view('frontend.shop', compact(
+        'products',
+        'categories',
+        'featuredProducts',
+        'trendingProducts'
+    ));
+}
+
+public function shopDetail($slug)
+{
+    $product = Product::where('slug', $slug)
+        ->where('is_active', 1)
+        ->firstOrFail();
+
+    $trendingProducts = Product::where('is_active', 1)
+        ->where('id', '!=', $product->id)
+        ->latest()
+        ->take(4)
+        ->get();
+
+    $testimonials = Testimonial::where('is_active', 1)
+        ->orderBy('priority', 'asc')
+        ->get();
+
+    return view('frontend.shop_detail', compact(
+        'product',
+        'trendingProducts',
+        'testimonials'
+    ));
+}
+
+public function aboutUs()
+{
+    $about = About::where('is_active',1)->first();
+// dd($about);
+    $achievements = Achievement::where('is_active',1)
+        ->orderBy('priority','asc')
+        ->get();
+
+    $whychoose = WhyChoose::with('features')
+        ->where('is_active',1)
+        ->first();
+
+    return view('frontend.about', compact(
+        'about',
+        'achievements',
+        'whychoose'
+    ));
+}
+
+
 
     /**
      * User Dashboard
